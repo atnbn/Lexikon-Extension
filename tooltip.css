@@ -1,0 +1,36 @@
+.glass-tooltip {
+  position: fixed;
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: white;
+  pointer-events: none;
+  z-index: 9999;
+
+  max-width: 280px;
+  max-height: 200px;
+  overflow-y: auto;
+  word-wrap: break-word;
+
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+
+  opacity: 0;
+  transform: translateY(6px) scale(0.98);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+.glass-tooltip.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.glass-tooltip.hide {
+  opacity: 0;
+  transform: translateY(6px) scale(0.98);
+}
